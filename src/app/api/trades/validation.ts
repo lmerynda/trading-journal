@@ -21,10 +21,7 @@ export const updateTradeInput = z.object({
   finalNotes: notes,
   youtubeUrl: z
     .union([
-      z.url().refine((value) => {
-        const hostname = new URL(value).hostname.replace(/^www\./, "");
-        return hostname === "youtube.com" || hostname === "youtu.be";
-      }),
+      z.url({ hostname: /^(www\.)?(youtube\.com|youtu\.be)$/ }),
       z.literal(""),
       z.null(),
     ])

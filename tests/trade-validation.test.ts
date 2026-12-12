@@ -34,3 +34,32 @@ describe("trade update validation", () => {
     ).toBe(false);
   });
 });
+
+describe("trade update youtubeUrl validation", () => {
+  const parseUrl = (youtubeUrl: unknown) =>
+    updateTradeInput.safeParse({ ...validReview, youtubeUrl });
+
+  it("treats an empty string as no video", () => {
+    const result = parseUrl("");
+    expect(result.success).toBe(true);
+    expect(result.data?.youtubeUrl).toBeNull();
+  });
+
+  it("rejects a non-URL string without throwing", () => {
+    expect(parseUrl("not a url").success).toBe(false);
+  });
+
+  it("rejects a URL on another host", () => {
+    expect(parseUrl("https://vimeo.com/123").success).toBe(false);
+  });
+
+  it("accepts youtube.com, www.youtube.com and youtu.be", () => {
+    for (const url of [
+      "https://youtube.com/watch?v=abc",
+      "https://www.youtube.com/watch?v=abc",
+      "https://youtu.be/abc",
+    ]) {
+      expect(parseUrl(url).data?.youtubeUrl).toBe(url);
+    }
+  });
+});
