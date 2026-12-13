@@ -14,13 +14,20 @@ Prerequisites: Node.js 24 or newer and Docker with Compose.
     npm install
     npm run dev:all
 
-`npm run dev:all` starts PostgreSQL and the local S3-compatible object store, applies every committed migration, and starts the single Next.js application. The app is available at http://localhost:3000; the database-aware health check is at http://localhost:3000/api/health; and the object-storage console is at http://localhost:9001.
+`npm run dev:all` starts PostgreSQL and the local S3-compatible object store, creates the `trading-journal` bucket if it is missing, applies every committed migration, and starts the single Next.js application. The app is available at http://localhost:3000; the database-aware health check is at http://localhost:3000/api/health; and the object-storage console is at http://localhost:9001.
 
 To run parts separately:
 
     docker compose up -d --wait
+    npm run storage:init
     npm run db:migrate
     npm run dev
+
+The object store is MinIO, run from the community-maintained `pgsty/minio` and
+`pgsty/mc` images because MinIO no longer publishes `minio/minio` or `minio/mc`
+on Docker Hub. Both tags are pinned in `docker-compose.yml`. The console (branded
+Silo by the fork) signs in with the `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY`
+values from `.env.example`.
 
 The complete local verification commands are:
 

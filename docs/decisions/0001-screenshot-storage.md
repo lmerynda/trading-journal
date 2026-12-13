@@ -89,7 +89,7 @@ The initial Next.js application may proxy object reads for implementation simpli
 
 ## Local development
 
-Use an S3-compatible local object store such as MinIO. Tests may use an in-memory fake for domain-independent cases, but upload integration tests should exercise the real S3-compatible behavior.
+Use an S3-compatible local object store: MinIO, from the pinned community `pgsty/minio` image since the official Docker Hub images were withdrawn. Tests may use an in-memory fake for domain-independent cases, but upload integration tests should exercise the real S3-compatible behavior.
 
 ## Consequences
 
